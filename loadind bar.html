@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>loading bar</title>
+</head>
+
+<style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+
+  body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:black; /* Black background */
+    font-family:Arial, sans-serif;
+  }
+
+  .card{
+    width:400px;
+    text-align:center;
+  }
+
+  .progress-bar{
+    width:100%;
+    height:30px;
+    background:#333;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+  }
+
+  .bar-fill{
+    width:0%;
+    height:100%;
+    background:#22c55e;
+    transition:width 0.1s linear;
+  }
+
+  .percent{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    color:white;
+    font-weight:bold;
+  }
+
+  .status{
+    display:block;
+    margin-top:15px;
+    color:white;
+    font-size:18px;
+  }
+</style>
+
+<body>
+    
+  <div class="card">
+    <div class="progress-bar">
+      <div class="bar-fill"></div>
+      <div class="percent"0%></div>
+    </div>
+    <span class="status">loading...></span>
+  </div>
+  <script>
+    const fill=document.querySelector('.bar-fill'); 
+    const percent=document.querySelector('.percent');
+    const status=document.querySelector('.status');
+    let progress =0;
+
+    const interval= setInterval(() =>{
+      progress+=1;
+      fill.style.width =progress +'%';
+      percent.textContent = progress + '%';
+       
+      if (progress ===100){
+        clearInterval(interval);
+        status.textContent ='Done!';
+        status.style.color= '#22c55e';
+
+      }
+    }, 30)
+                         
+  </script>
+</body>
+</html>  
